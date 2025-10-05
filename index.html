@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sagana Varshini | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #121212; 
+      color: #e0e0e0;
+      line-height: 1.6;
+    }
+
+    
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #0d1117;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+      z-index: 1000;
+    }
+
+    nav .logo {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #00bcd4; 
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #e0e0e0;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      background: #00bcd4;
+      color: #121212;
+    }
+
+    main {
+      margin-top: 80px;
+      padding: 40px;
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+   
+
+section {
+  background-color: #1e1e1e; 
+  border-radius: 12px;
+  padding: 30px;
+  margin-bottom: 40px;
+  box-shadow: 0 6px 15px #00bcd4; 
+  transition: all 0.3s ease;
+}
+
+section:hover {
+  box-shadow: 0 6px 25px #00bcd4, 0 0 50px #00bcd4;
+  transform: translateY(-5px);
+}
+
+    h2 {
+      margin-bottom: 20px;
+      text-align: center;
+      color: #00bcd4;
+    }
+    #about {
+      display: flex;
+      flex-direction: row;
+      gap: 30px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    #about img {
+      width: 180px;
+      height: 180px;
+      border-radius: 12px; 
+      border: 3px solid #00bcd4;
+      object-fit: cover;
+    }
+
+    #about .me {
+      max-width: 600px;
+      text-align: justify;
+      position: relative;
+    }
+
+    .btn-work {
+      display: inline-block;
+      margin-top: 20px; 
+      padding: 12px 25px;
+      background-color: #00bcd4;
+      color: #121212;
+      border: none;
+      border-radius: 25px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .btn-work:hover {
+      background-color: #0097a7;
+      transform: scale(1.05);
+    }
+
+    
+    .skill-bar {
+      margin: 15px 0;
+    }
+
+    .skill-bar p {
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .bar {
+      height: 10px;
+      background-color: #333;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      background-color: #00bcd4;
+    }
+
+    /* Projects Section */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      text-decoration: none;
+      background-color: #2a2a2a;
+      padding: 20px;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      text-align: center;
+      font-weight: 600;
+      color: #e0e0e0;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      background-color: #00bcd4;
+      color: #121212;
+    }
+
+    /* Contact Section */
+    #contact {
+      text-align: center;
+    }
+
+    .contact-info {
+      margin-bottom: 20px;
+      font-size: 1rem;
+      color: #e0e0e0;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+
+    .contact-links a {
+      font-size: 1.8rem;
+      color: #00bcd4;
+      transition: all 0.3s ease;
+    }
+
+    .contact-links a:hover {
+      color: #0097a7;
+      transform: scale(1.2);
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: #0d1117;
+      color: #00bcd4;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navbar -->
+  <nav>
+    <div class="logo">SAGANA VARSHINI</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skill">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Content -->
+  <main>
+    <section id="about">
+      <!-- Replace with anime or personal picture -->
+      <img src="WhatsApp Image 2025-10-05 at 6.46.48 PM.jpeg" alt="Sagana">
+      <div class="me">
+        <h2>About Me</h2>
+        <p>Hello! This is <b>Sagana Varshini</b></p>
+        <ul>
+          <li>A curious mind blending creativity with code to build simple, impactful solutions.</li>
+          <li>Passionate coder who creates clean, user-friendly websites with a creative touch. Always exploring new technologies and solving problems.</li>
+          <li>At Scaler School, I’m building my skills in software engineering and exploring innovative solutions to real-world problems.</li>
+        </ul>
+        <a href="#projects" class="btn-work">View My Work</a>
+      </div>
+    </section>
+
+    <section id="skill">
+      <h2>Skills</h2>
+      <div class="skill-bar"><p>HTML</p><div class="bar"><span style="width: 90%"></span></div></div>
+      <div class="skill-bar"><p>CSS</p><div class="bar"><span style="width: 85%"></span></div></div>
+      <div class="skill-bar"><p>JavaScript</p><div class="bar"><span style="width: 70%"></span></div></div>
+      <div class="skill-bar"><p>Python</p><div class="bar"><span style="width: 75%"></span></div></div>
+      <div class="skill-bar"><p>Java</p><div class="bar"><span style="width: 80%"></span></div></div>
+      <div class="skill-bar"><p>Problem Solving</p><div class="bar"><span style="width: 85%"></span></div></div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects">
+        <a href="calculator.html" target="_blank" class="project-card">Calculator using CSS and HTML</a>
+        <a href="https://github.com/sagana21" target="_blank" class="project-card">Personal Portfolio Website</a>
+        <a href="quiz.html" target="_blank" class="project-card">Quiz using CSS and HTML</a>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="contact-info">
+        <p>Email: sagana.25bcs10677@sst.scaler.com</p>
+        <p>Phone: +91 93420 84981</p>
+      </div>
+      <div class="contact-links">
+        <a href="https://github.com/sagana21" target="_blank"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/sagana-varshini-9882b5283/" target="_blank"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2025 Sagana Varshini | Portfolio</p>
+    </footer>
+  </main>
+</body>
+</html>

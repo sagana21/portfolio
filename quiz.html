@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz App</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: #f8f9fa;
+      font-family: "Poppins", sans-serif;
+      padding: 20px;
+    }
+
+    .quiz-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #2f9eaa;
+      margin-bottom: 20px;
+    }
+
+    .option-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 10px;
+      background-color: #2f9eaa;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .option-btn:hover {
+      background-color: #228891;
+      transform: scale(1.02);
+    }
+
+    #score {
+      font-size: 1.2rem;
+      margin-top: 20px;
+      color: #003f5c;
+    }
+
+    .btn-restart {
+      padding: 10px 20px;
+      margin-top: 15px;
+      background-color: #ff4c4c;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-restart:hover {
+      background-color: #d93636;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h2 id="question">Question Text</h2>
+    <div id="options">
+      <!-- Options will be generated here -->
+    </div>
+    <div id="score"></div>
+    <button id="restartBtn" class="btn-restart" style="display:none;" onclick="restartQuiz()">Restart Quiz</button>
+  </div>
+
+  <script>
+    const quiz = [
+      {
+        question: "What is the full form of HTML?",
+        options: ["Hyper Text Markup Language", "High Text Machine Language", "Hyper Tool Markup Language", "Home Tool Markup Language"],
+        answer: 0
+      },
+      {
+        question: "Which property is used to change the background color in CSS?",
+        options: ["color", "background-color", "bgcolor", "backgroundImage"],
+        answer: 1
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const scoreEl = document.getElementById("score");
+    const restartBtn = document.getElementById("restartBtn");
+
+    function loadQuestion() {
+      scoreEl.textContent = '';
+      const q = quiz[currentQuestion];
+      questionEl.textContent = q.question;
+      optionsEl.innerHTML = '';
+
+      q.options.forEach((opt, index) => {
+        const button = document.createElement('button');
+        button.textContent = opt;
+        button.className = 'option-btn';
+        button.onclick = () => checkAnswer(index);
+        optionsEl.appendChild(button);
+      });
+    }
+
+    function checkAnswer(selected) {
+      if (selected === quiz[currentQuestion].answer) {
+        score++;
+      }
+      currentQuestion++;
+      if (currentQuestion < quiz.length) {
+        loadQuestion();
+      } else {
+        showScore();
+      }
+    }
+
+    function showScore() {
+      questionEl.textContent = "Quiz Completed!";
+      optionsEl.innerHTML = '';
+      scoreEl.textContent = `Your Score: ${score} / ${quiz.length}`;
+      restartBtn.style.display = 'block';
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      restartBtn.style.display = 'none';
+      loadQuestion();
+    }
+
+    // Initialize quiz
+    loadQuestion();
+  </script>
+</body>
+</html>
